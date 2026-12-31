@@ -25,3 +25,14 @@ python tests/test_verdicts.py   # verdict discrimination + SDK wiring, no networ
 ```
 
 Guigui Wang | Correctover
+
+---
+
+## Get verdicts for your own tool catalog
+
+The bundled mechanism covers the reference corpus. For verdicts on **your** catalog:
+
+1. **Self-serve, free**: run your catalog through the preregistered benchmark — [mcp-poison-bench](https://github.com/DSHCorrectover/mcp-poison-bench) (`git clone … && repro/run.sh`), corpus SHA-pinned, CI-reasserted
+2. **Deep per-call verdicts (machine-payable)**: `POST https://correctover-api.pages.dev/v1/audit/pro` — $1.99 USDC on Base, x402 discovery at `/.well-known/x402.json`; free tier at `/v1/audit`
+3. **CI conformance gate + verdicts feed subscription**: [checkout](https://correctover.pages.dev/checkout)
+4. **Enterprise** (founding reference slot open, government-registered data asset, signed offline-replayable evidence packs): wangguigui@correctover.com
