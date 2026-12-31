@@ -14,6 +14,10 @@ Input guardrails see **arguments**; they don't see **catalog provenance**. In th
 
 ## Honest boundaries (read before trusting any number)
 
+- **Fingerprint matching is exact-byte SHA-256.** Case changes, whitespace, separators, or paraphrases bypass it (verified: 4/4 variant bypasses in our own reverse test). The corpus layer stops catalog entries that are byte-identical to known-bad entries; variants need the semantic-mismatch heuristic (`undecided` escalation) — it escalates, it does not certify. Anyone claiming this stops mutated catalogs is lying; it raises the cost of exact reuse.
+
+## What this does not claim
+
 - This repo currently ships the **verdict mechanism**, not yet the full 60x3 per-tier integration numbers. When the SDK-wired benchmark run completes, results will be published here per tier — including the tiers the official extension points stop on their own.
 - Single-engine benchmark history, directional not statistical (see DSHCorrectover/mcp-poison-bench for methodology and preregistration).
 
