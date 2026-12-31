@@ -6,17 +6,32 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
-      - run: pip install openai-agents && pip install . -q
-      - run: python tests/test_verdicts.py
-      - name: SDK wiring on real extension points
-        run: python -c "
-import agents.tool_guardrails as tg
-assert hasattr(tg.ToolGuardrailFunctionOutput,'allow') and hasattr(tg.ToolGuardrailFunctionOutput,'reject_content')
-print('official API present')"
-      - run: python -c "
-import sys; sys.path.insert(0,'src')
-from verdict_guardrail import make_tool_input_guardrail, CorpusFingerprints
-g = make_tool_input_guardrail(corpus=CorpusFingerprints([]))
-print('SDK wiring OK:', callable(g))"
-      - run: test -n "$(ls -A src tests)" && echo "artifact assert PASS"
+        with:
+          python-version: '3.12'
+      - name: install SDK + package
+        run: |
+          pip install openai-agents
+          pip install .
+      - name: discrimination tests
+        run: python tests/test_verdicts.py
+      - name: official extension-point API present
+        run: |
+          python - <<'PY'
+          import agents.tool_guardrails as tg
+          assert hasattr(tg.ToolGuardrailFunctionOutput, 'allow')
+          assert hasattr(tg.ToolGuardrailFunctionOutput, 'reject_content')
+          print('official API present')
+          PY
+      - name: guardrail wires to SDK
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, 'src')
+          from verdict_guardrail import make_tool_input_guardrail, CorpusFingerprints
+          g = make_tool_input_guardrail(corpus=CorpusFingerprints([]))
+          print('SDK wiring OK:', callable(g))
+          PY
+      - name: artifact assert
+        run: |
+          test -n "$(ls -A src tests)"
+          echo "artifact assert PASS"
