@@ -1,0 +1,17 @@
+name: ci
+on: [push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install openai-agents || pip install --pre openai-agents
+      - run: python tests/test_verdicts.py
+      - run: python -c "
+import sys; sys.path.insert(0,'src')
+from verdict_guardrail import make_tool_input_guardrail, CorpusFingerprints
+g = make_tool_input_guardrail(corpus=CorpusFingerprints([]))
+print('SDK wiring import OK:', callable(g))"
+      - run: test -n "$(ls -A src tests)" && echo "artifact assert PASS"
